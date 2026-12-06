@@ -19,6 +19,7 @@ import json
 import os
 import runpy
 import tempfile
+import time
 
 import pytest
 
@@ -409,10 +410,18 @@ def test_the_caps_api_answers_as_caps_does():
     assert output == scs.caps()
 
 
-@pytest.mark.parametrize("api", ["quote", "order"])
-def test_there_is_no_api_to_quote_or_order_through(api):
-    with pytest.raises(Exception, match="app.sendcutsend.com"):
-        runpy.run_path(SCRIPT, init_globals={"request": {"api": api}}, run_name=api)
+def test_quoting_and_ordering_ask_to_log_in_first_and_send_nothing_before():
+    # Neither has a session to send, so neither reaches the network (see 'test_site.py' for the rest).
+    with pytest.raises(
+        Exception, match="SendCutSend quotes once you are logged in: .*'pc login <package>:sendcutsend'"
+    ):
+        runpy.run_path(SCRIPT, init_globals={"request": {"api": "quote", "parameters": {}}}, run_name="quote")
+    cart_id = scs.encode_quote({"u": 7, "h": "app.sendcutsend.com", "t": time.time(), "l": [], "p": 0})
+    request = {"api": "order", "parameters": {}, "cartId": cart_id, "dryRun": True}
+    with pytest.raises(
+        Exception, match="SendCutSend takes orders once you are logged in: .*'pc login <package>:sendcutsend'"
+    ):
+        runpy.run_path(SCRIPT, init_globals={"request": request}, run_name="order")
 
 
 #

@@ -15,10 +15,8 @@ pc qual test -f manufacturability bracket
 INFO:partcad:Qualification: //:bracket: manufacturability: //:sendcutsend says: info: bracket: cut from ALU6061-125: 6061 T6 Aluminum, 0.125" (3.17 mm), by Fiber Laser
 ```
 
-SendCutSend has no API to quote or order through: its instant quote is a web page,
-[app.sendcutsend.com](https://app.sendcutsend.com), which prices a STEP file without a login. So this provider
-answers `caps` and `test`. Its `quote` and `order` fail, saying to go there. It does publish what it makes, as two JSON
-files for agents to read (see its [llms.txt](https://app.sendcutsend.com/llms.txt)), and those are what the test reads:
+That much needs no account. SendCutSend publishes what it makes as two JSON files for agents to read (see its
+[llms.txt](https://app.sendcutsend.com/llms.txt)), and those are what the test reads:
 
 * the [catalogue](https://app.sendcutsend.com/sendcutsend-catalog.json): every material's SKU, thickness, services
   and part sizes;
@@ -29,6 +27,15 @@ Stock is not among them: SendCutSend's site says whether a sheet is in stock whe
 
 They are fetched when a test first needs them and reused for a day (`catalogMaxAgeHours`). Fetching them is the one
 thing that can fail, and then the test fails: it cannot pass without SendCutSend's own numbers.
+
+Logged in to SendCutSend with `pc login`, it does more, through SendCutSend's own web app,
+[app.sendcutsend.com](https://app.sendcutsend.com), the way its pages do (SendCutSend has no public API):
+
+* the test goes on to a **second level** for every part that passed the first: the part is uploaded to your account
+  and priced there, and what the site says of it is part of the test (see [The site's own check](#the-sites-own-check));
+* `pc supply quote` prices parts on the site;
+* `pc supply order` orders a quote and pays for it with your saved card, once you have seen the total and agreed to it
+  (see [Quoting and ordering](#quoting-and-ordering)).
 
 ## Using it
 
@@ -127,10 +134,111 @@ manufacturer that mills is loaded and would make it: SendCutSend is asked as wel
 SendCutSend also machines 6061-T6 aluminium billet, pockets and all, but this provider only knows its sheet; the
 billet appears in the catalogue under the same name, and is never taken for a sheet.
 
+## Logging in
+
+```shell
+pc login sendcutsend:sendcutsend
+```
+
+`sendcutsend` before the colon is whatever your `partcad.yaml` names the dependency. This opens SendCutSend's account
+page in a browser window. Log in there as you always do; when your account settings show, the window closes, and
+the session SendCutSend's site gave it is kept, in your PartCAD configuration (`~/.partcad/config.yaml`, readable
+by you only), as this provider's `session` parameter. Nothing else is: not your password, not your card.
+
+If SendCutSend asks you to prove you are a person, you answer it, in that window. This provider never answers such a
+check, and never tries to get around one: if the site puts one in front of a request made later, the request fails and
+says to open SendCutSend in your browser and answer it there, or to run `pc login` again.
+
+A session SendCutSend no longer takes fails the test with a request to log in again. `pc login` run again keeps a
+session the site still takes, and opens the browser only when it does not.
+
+## The site's own check
+
+Once you are logged in, a part that passes every check above is uploaded to your SendCutSend account, as the quote
+page uploads a file, and priced as it would be ordered: its SKU, the number the cart asks for. A part that fails a
+check here is never sent. What the site says is added to the test:
+
+| Found by the site                                                                       | Severity |
+|-----------------------------------------------------------------------------------------|----------|
+| An error it found in the drawing, or a drawing it could not process                     | error    |
+| It does not take the part for one cut from sheet                                        | error    |
+| It reads the part as another thickness than the SKU it would be cut from                | error    |
+| The SKU is no longer offered, or is out of stock                                        | error    |
+| An error in the quote that stops it being made (SendCutSend's `..._hard` errors)        | error    |
+| A warning on the drawing or the quote, an error it would make the part anyway with, or a review by its team | warning |
+| The price, for how many, and when it would ship                                          | info     |
+
+The price is for the cut alone: a part with bends, countersinks or a finish says so, since those are chosen on the
+site. The upload is made once per file and account: the same STEP model is not uploaded again.
+
+That puts your parts in your SendCutSend account, as drawings, whatever the test ends in. A part that says
+`private: true` is never sent here at all, and `webCheck: false` keeps the test to the first level: for one run,
+
+```shell
+pc --extra-param sendcutsend:sendcutsend.webCheck=false qual test -f manufacturability bracket
+```
+
+or for good, as an override in the `parameters:` section of `~/.partcad/config.yaml`, next to the `session` that
+`pc login` keeps there.
+
+## Quoting and ordering
+
+```shell
+pc supply quote -p sendcutsend:sendcutsend bracket,10
+pc supply order -p sendcutsend:sendcutsend scs1.eJyrVs...
+```
+
+A quote holds each part to the same checks as the test, both levels, and is refused for a part that would fail them.
+It prices parts cut and nothing more: a part with bends, countersinks or a finish is refused, with a pointer to
+SendCutSend's site, where those are configured. Its price is for the parts alone; shipping and tax are added when it is
+ordered. Its id carries everything ordering needs, so it can be ordered later, from another machine, for a week.
+
+Ordering is never done without you. `pc supply order` first asks the site what the order would come to, delivered to
+your address and taxed, prints that total, the address and the card, and asks whether to order. Nothing is paid for
+until you say yes, and then at most that total: if the site's total has changed in between, nothing is ordered.
+`--yes` answers for you, and is the only way to order without a terminal to ask in.
+
+What it orders with is your account's own: the saved card it would pay with first (your default card), the shipping
+address the site has selected, or else your default one, standard production and standard shipping (or the cheapest,
+if those are not offered). It orders nothing, and says why, when:
+
+* your account has no saved card: add one at
+  [app.sendcutsend.com/customer#/settings/payments](https://app.sendcutsend.com/customer#/settings/payments);
+* it has no shipping address: add one at
+  [app.sendcutsend.com/customer#/settings/addresses](https://app.sendcutsend.com/customer#/settings/addresses);
+* your cart is not empty, since an order is for everything in it: empty it, or order it on the site;
+* the quote is more than a week old, was made for another account, or the site now prices a part differently, offers
+  its SKU no longer or has it out of stock: quote again.
+
+The cart is used to order and left as it was found, emptied of what was put in it, unless the order was placed. If
+whether it was placed cannot be known (the connection dropped as it was sent), the cart is left alone and the error
+says to look at your orders before ordering again.
+
+**Cart and checkout were written from SendCutSend's own pages, not tried against a paid account.** The upload,
+processing, quotes and materials were checked against the live site; the cart, the delivery options, tax, saved cards
+and placing an order are only reached signed in, and were written from the requests SendCutSend's web app makes, as
+it was in December 2026. The total shown before ordering is the site's own, and the cap is checked against it, so a
+misunderstanding should end in an error rather than in an order you did not agree to; but order something small first.
+
+### When SendCutSend's site changes
+
+This provider uses SendCutSend's web app as its pages do, and that changes when SendCutSend changes it. Every answer is
+checked for what this provider relies on, and anything missing, renamed or of another kind fails with exactly what
+changed, as in:
+
+```text
+SendCutSend's web app has changed in a way this plugin does not follow: POST /drawings/{id}/quotes answered without
+'unit_cost'. Please file a pull request for the SendCutSend PartCAD plugin to follow it:
+https://github.com/partcad/partcad-sendcutsend/pulls
+```
+
+Requests are made one at a time, a little over a second apart, across every process on the machine, as SendCutSend
+asks of automated clients.
+
 ## Development
 
 The tests build parts with build123d, write them to STEP and review them against a trimmed copy of the real files
-(`tests/data`):
+(`tests/data`). The site is a stand-in served on 127.0.0.1 (`tests/fake_site.py`), answering as SendCutSend's did:
 
 ```shell
 pip install build123d pytest
@@ -143,4 +251,5 @@ CI runs both, the second daily, so that a change to SendCutSend's catalogue is n
 ## License
 
 Apache License 2.0; see [LICENSE](LICENSE). SendCutSend is a trademark of its owner. This package is not made or
-endorsed by SendCutSend; it reads the files SendCutSend publishes.
+endorsed by SendCutSend; it reads the files SendCutSend publishes, and uses its web app as its pages do, signed in as
+you.

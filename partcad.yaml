@@ -19,6 +19,17 @@ docs:
     pc export -t step bracket
     ```
 
+    Log in to SendCutSend (in a browser window, where you answer any check
+    that you are a person yourself), and the test also has SendCutSend's own
+    site check and price it; then quote it, and order the quote - which shows
+    the total, to your address and taxed, and asks before paying for it with
+    your saved card:
+    ```shell
+    pc login sendcutsend
+    pc supply quote -p sendcutsend bracket,10
+    pc supply order -p sendcutsend <the quote's id>
+    ```
+
 # Asked first for every part here. Any package that loads this one may route
 # its own parts here too: a manufacturer is asked about every part it could
 # make, after the suppliers that part's own package names.
@@ -32,10 +43,29 @@ providers:
       SendCutSend: sheet cut by laser, waterjet or router, and bent. Answers
       'caps' out of its table of materials, and 'test' by measuring each part's
       STEP model against the catalogue and specifications SendCutSend
-      publishes. Has no API to quote or order through: its instant quote is
-      app.sendcutsend.com.
+      publishes, then - once 'pc login' has signed in to SendCutSend - by
+      uploading it to SendCutSend's own site and having it quoted there.
+      'quote' and 'order' go through that site too: 'pc supply order' shows
+      the total and asks before anything is paid for.
     url: https://sendcutsend.com
     parameters:
+      session:
+        type: string
+        desc: >-
+          The session of SendCutSend's site, kept by 'pc login'. Empty until
+          then: the test checks against SendCutSend's files alone, and quoting
+          and ordering ask to log in.
+        default: ""
+      webCheck:
+        type: bool
+        desc: >-
+          Whether a part that passes the checks here is also uploaded to
+          SendCutSend's site and quoted there, once logged in
+        default: true
+      appUrl:
+        type: string
+        desc: Where SendCutSend's web app is
+        default: https://app.sendcutsend.com
       catalogUrl:
         type: string
         desc: Where SendCutSend's catalogue is fetched from (a path or a file:// URL is read as it is)

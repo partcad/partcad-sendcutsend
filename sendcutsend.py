@@ -301,12 +301,12 @@ def measure(step: bytes) -> dict:
     planes, cylinders, cones = [], [], 0
     explorer = TopExp_Explorer(shape, TopAbs_FACE)
     while explorer.More():
-        face = TopoDS.Face_s(explorer.Current())
+        face = _static(TopoDS, "Face")(explorer.Current())
         surface = BRepAdaptor_Surface(face)
         kind = surface.GetType()
         if kind == GeomAbs_Plane:
             props = GProp_GProps()
-            BRepGProp.SurfaceProperties_s(face, props)
+            _static(BRepGProp, "SurfaceProperties")(face, props)
             plane = surface.Plane()
             direction = plane.Axis().Direction()
             location = plane.Location()
@@ -338,7 +338,7 @@ def measure(step: bytes) -> dict:
         # Nothing flat to measure across: OpenCASCADE's oriented box, which is
         # a little larger than the part.
         obb = Bnd_OBB()
-        BRepBndLib.AddOBB_s(shape, obb, True, True, False)
+        _static(BRepBndLib, "AddOBB")(shape, obb, True, True, False)
         extent = sorted((2.0 * obb.XHSize(), 2.0 * obb.YHSize(), 2.0 * obb.ZHSize()), reverse=True)
         return {
             "readable": True,
@@ -397,6 +397,11 @@ def measure(step: bytes) -> dict:
     return measured
 
 
+def _static(cls, name):
+    """OCP's static method 'name' of 'cls': 'Face_s' before OCP 7.9, 'Face' since."""
+    return getattr(cls, name + "_s", None) or getattr(cls, name)
+
+
 def _outline(shape) -> list:
     """Points along every edge of 'shape', none of its curves cut short by more than a micrometre."""
     from OCP.BRep import BRep_Tool
@@ -410,9 +415,9 @@ def _outline(shape) -> list:
     points = []
     explorer = TopExp_Explorer(shape, TopAbs_EDGE)
     while explorer.More():
-        edge = TopoDS.Edge_s(explorer.Current())
+        edge = _static(TopoDS, "Edge")(explorer.Current())
         explorer.Next()
-        if BRep_Tool.Degenerated_s(edge):
+        if _static(BRep_Tool, "Degenerated")(edge):
             continue
         curve = BRepAdaptor_Curve(edge)
         first, last = curve.FirstParameter(), curve.LastParameter()

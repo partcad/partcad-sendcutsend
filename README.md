@@ -108,14 +108,7 @@ parts:
       material: {type: string, default: //pub/std/manufacturing/material/metal:al-6061-t6}
       tolerance: {type: float, default: 0.13}
     manufacturing:
-      method: subtractive
-      source: plate-blank   # a subtractive part names its stock, as the bracket does
-  plate-blank:
-    type: basic
-    cuboid: [110, 70, 6.35]
-    offset: [[0, 0, 3.175], [0, 0, 1], 0]
-    parameters:
-      material: {type: string, default: //pub/std/manufacturing/material/metal:al-6061-t6}
+      method: subtractive   # cut from SendCutSend's own sheet: it names none
   plate:                # the pockets, milled into it
     type: build123d
     path: plate.py
@@ -127,9 +120,16 @@ parts:
       source: plate-cut
 ```
 
-`plate-cut` is bought from SendCutSend. Mark `plate` "build" in Build vs Buy, and it is tested as milled here out of
-`plate-cut`, which is tested as bought from SendCutSend. Unmarked, `plate` is bought too, and fails unless a
-manufacturer that mills is loaded and would make it: SendCutSend is asked as well, and says no again.
+`plate-cut` is bought from SendCutSend, which cuts it from its own sheet, so it names no stock: a part bought made to
+order may leave its `source` (and a bent part its `instructions`) to the manufacturer, when the manufacturer would make
+it. That is what `manufacturability-subtractive` checks then: it asks the `manufacturability` check whether
+SendCutSend would make it, even when `-f` asked for the one check alone. Marked "build", the same part has to name
+what it is cut from, like the bracket above, whose `blank` is there for that. (PartCAD 0.10.50 and earlier require a
+`source` of every subtractive part.)
+
+Mark `plate` "build" in Build vs Buy, and it is tested as milled here out of `plate-cut`, which is tested as bought
+from SendCutSend. Unmarked, `plate` is bought too, and fails unless a manufacturer that mills is loaded and would
+make it: SendCutSend is asked as well, and says no again.
 
 SendCutSend also machines 6061-T6 aluminium billet, pockets and all, but this provider only knows its sheet; the
 billet appears in the catalogue under the same name, and is never taken for a sheet.

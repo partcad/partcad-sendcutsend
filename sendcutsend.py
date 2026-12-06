@@ -873,8 +873,11 @@ DRAWING_API_VERSION = 6
 # Seconds between requests to SendCutSend, from any run of this plugin here.
 REQUEST_GAP = 1.1
 # How often, and for how long, a drawing being processed is looked at again.
+# Under the three minutes PartCAD gives a plugin's answer ('plugin.query.timeout'),
+# so that a drawing still processing is said as that rather than as a plugin
+# that did not answer.
 POLL_SECONDS = 2.0
-PROCESSING_TIMEOUT = 300.0
+PROCESSING_TIMEOUT = 150.0
 # How old a quote may be when it is ordered.
 QUOTE_MAX_AGE_DAYS = 7
 # How far apart SendCutSend's reading of a part's thickness and the sheet it

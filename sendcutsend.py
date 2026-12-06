@@ -398,7 +398,7 @@ def measure(step: bytes) -> dict:
 
 
 def _static(cls, name):
-    """OCP's static method 'name' of 'cls': 'Face_s' before OCP 7.9, 'Face' since."""
+    """OCP's static method 'name' of 'cls': 'Face_s' up to OCP 7.9, 'Face' from OCP 8."""
     return getattr(cls, name + "_s", None) or getattr(cls, name)
 
 

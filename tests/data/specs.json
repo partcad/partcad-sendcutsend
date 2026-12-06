@@ -3,25 +3,27 @@
   "description": "A few SKUs of SendCutSend's specifications, for this package's tests: the real file, trimmed.",
   "schema_version": "1.0",
   "source": "SendCutSend",
-  "generated_at": "2026-04-29T20:52:33.873247+00:00",
-  "source_data_generated_at": "2026-04-29T13:28:32.522103",
-  "units_note": "All dimensions are in inches unless otherwise noted. Angles are in degrees."
+  "generated_at": "2026-12-01T19:47:07.577579Z",
+  "source_data_generated_at": "2026-12-01T19:09:05.400710Z",
+  "material_count": 182,
+  "units_note": "All dimensions are in inches unless otherwise noted. Angles are in degrees. Volumes are in cubic inches. Sheet part sizes are long side x short side. Billet part sizes are largest dimension first.",
+  "companion_files": {
+   "llms.txt": "Ordering guide with step-by-step flow, design rules, and file format guidelines",
+   "sendcutsend-catalog.json": "Ordering catalog \u2014 material list, hardware, finishes, service availability"
+  }
  },
  "materials": [
   {
    "sku": "ACRYLICBK-118",
+   "name": "Acrylic-Black",
    "general_specs": {
     "thickness": "0.118",
     "gauge": "N/A",
     "thickness_tolerance_positive": "0.018",
-    "thickness_tolerance_negative": "0.03",
+    "thickness_tolerance_negative": "0.030",
+    "top_bottom_finish": "Colors: Identical both sides Mirrored: top-side only, dull on bottom",
     "sourced_from": "USA/Global",
-    "photo_url": "https://sendcutsend-frontend.s3.amazonaws.com/wp-content/uploads/2022/04/21201828/acrylic_black.png",
-    "top_finish": "Identical",
-    "bottom_finish": "Identical",
-    "learn_more_url": "https://sendcutsend.com/materials/acrylic/",
-    "new_material": false,
-    "limited_material": false
+    "learn_more_url": "https://sendcutsend.com/materials/acrylic/"
    },
    "material_properties": {
     "material_composition": "Cast acrylic is a transparent thermoplastic that is made from methyl methacrylate (MMA) monomers.",
@@ -31,99 +33,133 @@
     "tensile_strength_ultimate": "10 ksi",
     "tensile_strength_yield": "10 ksi",
     "shear_strength": "7.5 ksi",
+    "shear_modulus": "300 ksi",
     "fatigue_strength": "2 ksi",
     "rockwell_hardness": "M93",
     "elongation_at_break": "2%",
     "elastic_modulus": "350 ksi",
     "poissons_ratio": "0.35",
     "thermal_conductivity": "0.15 BTU/h-ft \u00b0F",
+    "softening_temperature": "212 \u00b0F",
+    "maximum_service_temperature": "180 \u00b0F",
     "magnetic": "No",
     "does_rust": "No"
    },
    "cutting_specs": {
     "cutting_process": "CO2 Laser",
+    "min_part_size": "0.375 x 0.187",
+    "max_instant_pricing_part_size": "44 x 30",
+    "max_custom_quote_part_size": "47 x 47",
+    "cut_tolerance": "0.009",
     "flatness_tolerance": "+/-0.030 per foot",
-    "min_part_size": "0.375x0.187",
-    "max_part_size": "44 x 30",
     "min_hole_size": "0.047",
-    "min_bridge_size": 0.053,
-    "min_hole_to_edge": 0.035,
-    "tab_slot_tolerance": "0.035",
-    "min_part_length": 0.375,
-    "min_part_width": 0.187,
-    "cut_tolerance_positive": "+0.009",
-    "cut_tolerance_negative": "-0.009"
+    "min_bridge_size": "0.053",
+    "min_hole_to_edge": "0.035",
+    "tab_slot_tolerance": "0.035"
    }
   },
   {
    "sku": "ACRYLICCL-118",
+   "name": "Acrylic-Clear",
    "general_specs": {
     "thickness": "0.118",
     "gauge": "N/A",
     "thickness_tolerance_positive": "0.018",
-    "thickness_tolerance_negative": "0.03",
+    "thickness_tolerance_negative": "0.030",
+    "top_bottom_finish": "Colors double sided, mirrored single sided",
     "sourced_from": "USA",
-    "photo_url": "https://dhsiz74gpf89d.cloudfront.net/images/materials/acrylic_clear.png",
-    "top_finish": "Colors double sided, mirrored single sided",
-    "bottom_finish": "Colors double sided, mirrored single sided",
-    "learn_more_url": "https://sendcutsend.com/materials/acrylic/",
-    "new_material": false,
-    "limited_material": false
+    "learn_more_url": "https://sendcutsend.com/materials/acrylic/"
+   },
+   "material_properties": {
+    "material_composition": "Cast acrylic is a transparent thermoplastic that is made from methyl methacrylate (MMA) monomers.",
+    "density": "74.304 lb/ft^3",
+    "heat_treatment_process": "N/A",
+    "astm": "D4802",
+    "tensile_strength_ultimate": "10 ksi",
+    "tensile_strength_yield": "10 ksi",
+    "shear_strength": "7.5 ksi",
+    "shear_modulus": "300 ksi",
+    "fatigue_strength": "2 ksi",
+    "rockwell_hardness": "M93",
+    "elongation_at_break": "2%",
+    "elastic_modulus": "350 ksi",
+    "poissons_ratio": "0.35",
+    "thermal_conductivity": "0.15 BTU/h-ft \u00b0F",
+    "softening_temperature": "212 \u00b0F",
+    "maximum_service_temperature": "180 \u00b0F",
+    "magnetic": "No",
+    "does_rust": "No"
    },
    "cutting_specs": {
     "cutting_process": "CO2 Laser",
+    "min_part_size": "0.375 x 0.187",
+    "max_instant_pricing_part_size": "44 x 30",
+    "max_custom_quote_part_size": "47 x 47",
+    "cut_tolerance": "0.009",
     "flatness_tolerance": "+/-0.030 per foot",
-    "min_part_size": "0.375x0.187",
-    "max_part_size": "44 x 30",
     "min_hole_size": "0.047",
-    "min_bridge_size": 0.053,
-    "min_hole_to_edge": 0.035,
-    "tab_slot_tolerance": "0.035",
-    "min_part_length": 0.375,
-    "min_part_width": 0.187,
-    "cut_tolerance_positive": "+0.009",
-    "cut_tolerance_negative": "-0.009"
+    "min_bridge_size": "0.053",
+    "min_hole_to_edge": "0.035",
+    "tab_slot_tolerance": "0.035"
    }
   },
   {
    "sku": "ALU-063",
+   "name": "5052 H32 Aluminum",
    "general_specs": {
     "thickness": "0.063",
-    "gauge": 14.0,
+    "gauge": "14",
     "thickness_tolerance_positive": "0.004",
     "thickness_tolerance_negative": "0.004",
+    "mill_finish": "Cold Rolled",
+    "top_bottom_finish": "Identical both sides",
     "sourced_from": "USA/Global",
-    "photo_url": "https://cdn.sendcutsend.com/attachments/bb35811e-bccf-4747-9476-2c6aefca9e04-5052_6061_7075_SQ.png",
-    "top_finish": "Identical",
-    "bottom_finish": "Identical",
-    "learn_more_url": "https://sendcutsend.com/materials/5052-aluminum/",
-    "out_of_stock": false,
-    "new_material": false,
-    "limited_material": false
+    "learn_more_url": "https://sendcutsend.com/materials/5052-aluminum/"
+   },
+   "material_properties": {
+    "material_composition": "Aluminum (Al): 95.8 \u2013 97.7 Magnesium (Mg): 2.2 \u2013 2.8 Chromium (Cr): 0.15 \u2013 0.35 Iron (Fe): 0 \u2013 0.4 Silicon (Si): 0 \u2013 0.25 Manganese (Mn): 0 \u2013 0.1 Zinc (Zn): 0 \u2013 0.1 Copper (Cu): 0 \u2013 0.1 Residuals: 0 \u2013 0.15",
+    "density": "169.344 lb/ft^3",
+    "heat_treatment_process": "N/A",
+    "astm": "B209-14",
+    "tensile_strength_ultimate": "34 ksi",
+    "tensile_strength_yield": "26 ksi",
+    "shear_strength": "20 ksi",
+    "shear_modulus": "3700 ksi",
+    "fatigue_strength": "17 ksi",
+    "brinell_hardness": "60",
+    "elongation_at_break": "12%",
+    "elastic_modulus": "9900 ksi",
+    "poissons_ratio": "0.33",
+    "thermal_conductivity": "138 BTU/h-ft \u00b0F",
+    "melting_point": "1120 \u00b0F",
+    "magnetic": "No",
+    "does_rust": "No"
    },
    "cutting_specs": {
     "cutting_process": "Fiber Laser",
+    "min_part_size": "0.373 x 0.248",
+    "max_instant_pricing_part_size": "68 x 44",
+    "max_custom_quote_part_size": "119 x 59",
+    "cut_tolerance": "0.005",
     "flatness_tolerance": "+/-0.030 per foot",
-    "min_part_size": "0.375x0.25",
-    "max_part_size": "44 x 30",
-    "min_hole_size": "0.022",
-    "min_bridge_size": 0.024,
-    "min_hole_to_edge": 0.02,
-    "tab_slot_tolerance": "0.010",
-    "min_part_length": 0.375,
-    "min_part_width": 0.25,
-    "cut_tolerance_positive": "+0.005",
-    "cut_tolerance_negative": "-0.005"
+    "min_hole_size": "0.014",
+    "min_bridge_size": "0.024",
+    "min_hole_to_edge": "0.020",
+    "tab_slot_tolerance": "0.010"
+   },
+   "anodizing_specs": {
+    "min_flat_part_size": "3 x 1",
+    "max_flat_part_size": "23 x 23"
    },
    "bending_specs": {
-    "min_flat_part_size": "0.375 x 1.5",
-    "max_flat_part_size": "44 x 30",
-    "max_bend_length": "44.0",
-    "min_flange_length_before_bend": "0.255",
+    "min_flat_part_size": "1.5 x 0.375",
+    "max_flat_part_size": "96 x 30",
+    "max_bend_length": "96",
+    "min_flange_length_before_bend": "0.254",
     "min_flange_length_after_bend": "0.303",
     "die_width": "0.472",
     "effective_bend_radius": "0.035",
-    "max_bend_angle": 130.0,
+    "max_bend_angle": "130",
     "bend_angle_tolerance_up_to_24": "+/- 1 degree",
     "bend_angle_tolerance_over_24": "+/- 2 degrees",
     "bend_deduction": "0.096",
@@ -131,116 +167,97 @@
     "bend_relief_depth": "0.118",
     "min_joggle": "0.324",
     "max_joggle": "3.750",
-    "bend_radius": "0.035",
-    "min_corner_relief_distance_from_bend_line": 0.03
-   },
-   "tapping_specs": {
-    "min_hole_to_edge": 0.02,
-    "largest_tap": "10-32",
-    "smallest_tap": "M2 X 0.4",
-    "min_flat_part_size": "0.949 x 1.5",
-    "max_flat_part_size": "36 x 46",
-    "min_hole_cl_to_bend_line": 0.425,
-    "min_distance_cl_hole_to_edge": "0.020"
-   },
-   "hardware_insertion_specs": {
-    "min_flat_part_size": "1.0x1.5",
-    "max_flat_part_size": "36.0x46.0",
-    "max_4_sided_box_flange_height": "3",
-    "min_distance_cl_hole_to_edge": 0.382,
-    "min_hole_cl_to_bend_line": 0.425,
-    "smallest_pem": "M2.5",
-    "largest_pem": "10-32",
-    "hole_size": 0.116,
-    "thickness_above_material": 0.09977777777777778,
-    "min_hole_cl_distance_between_same_hardware": 0.589
-   },
-   "dimple_forming_specs": {
-    "smallest_dimple": "0.500",
-    "largest_dimple": "3.000",
-    "dimple_height_0500": "0.153",
-    "dimple_height_0750": "0.151",
-    "dimple_height_1000": "0.200",
-    "dimple_height_1250": "0.213",
-    "dimple_height_1500": "0.230",
-    "dimple_height_1750": "0.240",
-    "dimple_height_2000": "0.257",
-    "dimple_height_2500": "0.307",
-    "dimple_height_3000": "0.380",
-    "min_flat_part_size": "1.2x5.2",
-    "max_flat_part_size": "26.0x56.0",
-    "min_hole_cl_to_bend_line": 0.425,
-    "dimple_overall_height": "0.213\""
-   },
-   "engraving_specs": {
-    "min_flat_part_size": "0.9x0.9",
-    "max_flat_part_size": "12.1x12.1"
-   },
-   "welding_specs": {
-    "thickness": "0.004",
-    "gauge": "14",
-    "min_flat_part_size": "0.949 x 1.5",
-    "max_flat_part_size": "36 x 46"
-   },
-   "anodizing_specs": {
-    "min_required_hole_size": "0.022",
-    "min_flat_part_size": "1 x 3",
-    "max_flat_part_size": "23 x 23"
-   },
-   "powder_coating_specs": {
-    "min_required_hole_size": "0.022",
-    "min_flat_part_size": "1.0x3.0",
-    "max_flat_part_size": "31.0x37.0"
-   },
-   "tumbling_specs": {
-    "min_flat_part_size": "N/A",
-    "max_flat_part_size": "N/A"
+    "min_bend_angle": "5"
    },
    "deburring_specs": {
-    "min_flat_part_size": "0.949x5.0",
-    "max_flat_part_size": "24.0x46.0"
+    "min_flat_part_size": "3 x 0.995",
+    "max_flat_part_size": "120 x 36"
+   },
+   "dimple_forming_specs": {
+    "min_flat_part_size": "5.2 x 1.2",
+    "max_flat_part_size": "56 x 26",
+    "smallest_dimple": "0.500",
+    "largest_dimple": "3.000"
+   },
+   "engraving_specs": {
+    "min_flat_part_size": "0.9 x 0.9",
+    "max_flat_part_size": "12.1 x 12.1"
+   },
+   "hardware_insertion_specs": {
+    "min_flat_part_size": "1.5 x 1",
+    "max_flat_part_size": "46 x 36",
+    "max_4_sided_box_flange_height": "3"
+   },
+   "powder_coating_specs": {
+    "min_flat_part_size": "3 x 1",
+    "max_flat_part_size": "37 x 31"
+   },
+   "tapping_specs": {
+    "largest_tap": "10-32",
+    "smallest_tap": "1-72",
+    "min_flat_part_size": "1.5 x 1",
+    "max_flat_part_size": "46 x 36",
+    "min_hole_to_edge": "0.020"
    }
   },
   {
    "sku": "ALU-125",
+   "name": "5052 H32 Aluminum",
    "general_specs": {
     "thickness": "0.125",
-    "gauge": 8.0,
+    "gauge": "8",
     "thickness_tolerance_positive": "0.006",
     "thickness_tolerance_negative": "0.006",
+    "mill_finish": "Cold Rolled",
+    "top_bottom_finish": "Identical both sides",
     "sourced_from": "USA/Global",
-    "photo_url": "https://cdn.sendcutsend.com/attachments/bb35811e-bccf-4747-9476-2c6aefca9e04-5052_6061_7075_SQ.png",
-    "top_finish": "Identical",
-    "bottom_finish": "Identical",
-    "learn_more_url": "https://sendcutsend.com/materials/5052-aluminum/",
-    "out_of_stock": false,
-    "new_material": false,
-    "limited_material": false
+    "learn_more_url": "https://sendcutsend.com/materials/5052-aluminum/"
+   },
+   "material_properties": {
+    "material_composition": "Aluminum (Al): 95.8 \u2013 97.7 Magnesium (Mg): 2.2 \u2013 2.8 Chromium (Cr): 0.15 \u2013 0.35 Iron (Fe): 0 \u2013 0.4 Silicon (Si): 0 \u2013 0.25 Manganese (Mn): 0 \u2013 0.1 Zinc (Zn): 0 \u2013 0.1 Copper (Cu): 0 \u2013 0.1 Residuals: 0 \u2013 0.15",
+    "density": "169.344 lb/ft^3",
+    "heat_treatment_process": "N/A",
+    "astm": "B209-14",
+    "tensile_strength_ultimate": "34 ksi",
+    "tensile_strength_yield": "26 ksi",
+    "shear_strength": "20 ksi",
+    "shear_modulus": "3700 ksi",
+    "fatigue_strength": "17 ksi",
+    "brinell_hardness": "60",
+    "elongation_at_break": "12%",
+    "elastic_modulus": "9900 ksi",
+    "poissons_ratio": "0.33",
+    "thermal_conductivity": "138 BTU/h-ft \u00b0F",
+    "melting_point": "1120 \u00b0F",
+    "magnetic": "No",
+    "does_rust": "No"
    },
    "cutting_specs": {
     "cutting_process": "Fiber Laser",
+    "min_part_size": "0.373 x 0.248",
+    "max_instant_pricing_part_size": "68 x 44",
+    "max_custom_quote_part_size": "119 x 59",
+    "cut_tolerance": "0.005",
     "flatness_tolerance": "+/-0.030 per foot",
-    "min_part_size": "0.375x0.25",
-    "max_part_size": "44 x 30",
-    "min_hole_size": "0.044",
-    "min_bridge_size": 0.048,
-    "min_hole_to_edge": 0.038,
-    "tab_slot_tolerance": "0.010",
-    "min_part_length": 0.375,
-    "min_part_width": 0.25,
-    "cut_tolerance_positive": "+0.005",
-    "cut_tolerance_negative": "-0.005"
+    "min_hole_size": "0.032",
+    "min_bridge_size": "0.048",
+    "min_hole_to_edge": "0.038",
+    "tab_slot_tolerance": "0.010"
+   },
+   "anodizing_specs": {
+    "min_flat_part_size": "3 x 1",
+    "max_flat_part_size": "23 x 23"
    },
    "bending_specs": {
-    "min_flat_part_size": "0.375 x 1.5",
-    "max_flat_part_size": "44 x 30",
-    "max_bend_length": "44.0",
-    "min_flange_length_before_bend": "0.368",
+    "min_flat_part_size": "1.5 x 0.375",
+    "max_flat_part_size": "96 x 30",
+    "max_bend_length": "96",
+    "min_flange_length_before_bend": "0.367",
     "min_flange_length_after_bend": "0.476",
     "min_length_center_bend_line_acute": "0.478",
     "die_width": "0.63",
     "effective_bend_radius": "0.125",
-    "max_bend_angle": 130.0,
+    "max_bend_angle": "130",
     "bend_angle_tolerance_up_to_24": "+/- 1 degree",
     "bend_angle_tolerance_over_24": "+/- 2 degrees",
     "bend_deduction": "0.216",
@@ -248,348 +265,318 @@
     "bend_relief_depth": "0.270",
     "min_joggle": "0.506",
     "max_joggle": "3.750",
-    "bend_radius": "0.125",
-    "min_corner_relief_distance_from_bend_line": 0.032
+    "min_bend_angle": "5"
    },
    "countersinking_specs": {
-    "min_flat_part_size": "1.0x4.0",
-    "max_flat_part_size": "14.0x46.0",
+    "min_flat_part_size": "4 x 1",
+    "max_flat_part_size": "46 x 16",
     "countersink_min_minor": "0.099",
     "countersink_max_major": "0.472",
-    "min_hole_center_to_material_edge": "0.246",
-    "min_hole_cl_to_bend_line": "0.517"
-   },
-   "tapping_specs": {
-    "min_hole_to_edge": 0.038,
-    "largest_tap": "M10 X 1.5",
-    "smallest_tap": "M2 X 0.4",
-    "min_flat_part_size": "0.949 x 1.5",
-    "max_flat_part_size": "36 x 46",
-    "min_distance_cl_hole_to_edge": "0.246",
-    "min_hole_cl_to_bend_line": 0.517
-   },
-   "hardware_insertion_specs": {
-    "min_flat_part_size": "1.0x1.5",
-    "max_flat_part_size": "36.0x46.0",
-    "max_4_sided_box_flange_height": "3",
-    "min_distance_cl_hole_to_edge": 0.44,
-    "min_hole_cl_to_bend_line": 0.517,
-    "smallest_pem": "M2.5",
-    "largest_pem": "10-32",
-    "hole_size": 0.116,
-    "thickness_above_material": 0.11414285714285716,
-    "min_hole_cl_distance_between_same_hardware": 0.69
-   },
-   "dimple_forming_specs": {
-    "smallest_dimple": "1.250",
-    "largest_dimple": "3.000",
-    "dimple_height_1250": "0.275",
-    "dimple_height_1500": "0.295",
-    "dimple_height_1750": "0.315",
-    "dimple_height_2000": "0.330",
-    "dimple_height_2500": "0.375",
-    "dimple_height_3000": "0.450",
-    "min_flat_part_size": "1.2x5.2",
-    "max_flat_part_size": "26.0x56.0",
-    "min_hole_cl_to_bend_line": 0.517,
-    "dimple_overall_height": "0.275\""
-   },
-   "engraving_specs": {
-    "min_flat_part_size": "0.9x0.9",
-    "max_flat_part_size": "12.1x12.1"
-   },
-   "welding_specs": {
-    "thickness": "0.006",
-    "gauge": "8",
-    "min_flat_part_size": "0.949 x 1.5",
-    "max_flat_part_size": "36 x 46"
-   },
-   "anodizing_specs": {
-    "min_required_hole_size": "0.044",
-    "min_flat_part_size": "1 x 3",
-    "max_flat_part_size": "23 x 23"
-   },
-   "powder_coating_specs": {
-    "min_required_hole_size": "0.044",
-    "min_flat_part_size": "1.0x3.0",
-    "max_flat_part_size": "31.0x37.0"
-   },
-   "tumbling_specs": {
-    "min_flat_part_size": "0.5x4.0",
-    "max_flat_part_size": "1.5x7.0"
+    "min_hole_center_to_material_edge": "0.246"
    },
    "deburring_specs": {
-    "min_flat_part_size": "0.949x3.0",
-    "max_flat_part_size": "24.0x46.0"
+    "min_flat_part_size": "3 x 0.995",
+    "max_flat_part_size": "120 x 40"
+   },
+   "dimple_forming_specs": {
+    "min_flat_part_size": "5.2 x 2.45",
+    "max_flat_part_size": "56 x 26",
+    "smallest_dimple": "1.250",
+    "largest_dimple": "3.000"
+   },
+   "engraving_specs": {
+    "min_flat_part_size": "0.9 x 0.9",
+    "max_flat_part_size": "12.1 x 12.1"
+   },
+   "hardware_insertion_specs": {
+    "min_flat_part_size": "1.5 x 1",
+    "max_flat_part_size": "46 x 36",
+    "max_4_sided_box_flange_height": "3"
+   },
+   "powder_coating_specs": {
+    "min_flat_part_size": "3 x 1",
+    "max_flat_part_size": "37 x 31"
+   },
+   "tapping_specs": {
+    "largest_tap": "M10 x 1.5",
+    "smallest_tap": "M2 x 0.4",
+    "min_flat_part_size": "1.5 x 1",
+    "max_flat_part_size": "46 x 36",
+    "min_hole_to_edge": "0.038",
+    "min_distance_cl_hole_to_edge": "Tap hole size/2 +0.038\""
+   },
+   "tumbling_specs": {
+    "min_flat_part_size": "1.5 x 0.5",
+    "max_flat_part_size": "7 x 4"
    }
   },
   {
    "sku": "ALU6061-063",
+   "name": "6061 T6 Aluminum",
    "general_specs": {
     "thickness": "0.063",
-    "gauge": 14.0,
+    "gauge": "14",
     "thickness_tolerance_positive": "0.004",
     "thickness_tolerance_negative": "0.004",
+    "top_bottom_finish": "Identical both sides",
     "sourced_from": "Global",
-    "photo_url": "https://cdn.sendcutsend.com/attachments/bb35811e-bccf-4747-9476-2c6aefca9e04-5052_6061_7075_SQ.png",
-    "top_finish": "Identical",
-    "bottom_finish": "Identical",
-    "learn_more_url": "https://sendcutsend.com/materials/6061-aluminum/",
-    "out_of_stock": false,
-    "new_material": false,
-    "limited_material": false
+    "learn_more_url": "https://sendcutsend.com/materials/6061-aluminum/"
+   },
+   "material_properties": {
+    "material_composition": "Aluminum (Al): 95.9 \u2013 98.6 Magnesium (Mg): 0.8 \u2013 1.2 Silicon (Si): 0.4 \u2013 0.8 Iron (Fe): 0 \u2013 0.7 Copper (Cu): 0.15 \u2013 0.4 Chromium (Cr): 0.040 \u2013 0.35 Zinc (Zn): 0 \u2013 0.25 Manganese (Mn): 0 \u2013 0.15 Titanium (Ti): 0 \u2013 0.15 Residuals: 0 \u2013 0.15",
+    "density": "169.344 lb/ft^3",
+    "heat_treatment_process": "T6",
+    "astm": "B209-21",
+    "tensile_strength_ultimate": "45 ksi",
+    "tensile_strength_yield": "39 ksi",
+    "shear_strength": "30 ksi",
+    "shear_modulus": "3800 ksi",
+    "fatigue_strength": "14 ksi",
+    "brinell_hardness": "93",
+    "elongation_at_break": "10%",
+    "elastic_modulus": "10000 ksi",
+    "poissons_ratio": "0.33",
+    "thermal_conductivity": "170 BTU/h-ft \u00b0F",
+    "melting_point": "1080 \u00b0F",
+    "magnetic": "No",
+    "does_rust": "No"
    },
    "cutting_specs": {
     "cutting_process": "Fiber Laser",
+    "min_part_size": "0.373 x 0.248",
+    "max_instant_pricing_part_size": "56 x 44",
+    "max_custom_quote_part_size": "119 x 59",
+    "cut_tolerance": "0.005",
     "flatness_tolerance": "+/-0.030 per foot",
-    "min_part_size": "0.375x0.25",
-    "max_part_size": "44 x 30",
-    "min_hole_size": "0.025",
-    "min_bridge_size": 0.022,
-    "min_hole_to_edge": 0.02,
-    "tab_slot_tolerance": "0.010",
-    "min_part_length": 0.375,
-    "min_part_width": 0.25,
-    "cut_tolerance_positive": "+0.005",
-    "cut_tolerance_negative": "-0.005"
-   },
-   "tapping_specs": {
-    "min_hole_to_edge": 0.02,
-    "largest_tap": "M6 X 1.0",
-    "smallest_tap": "M2 X 0.4",
-    "min_flat_part_size": "0.949 x 1.5",
-    "max_flat_part_size": "36 x 46",
-    "min_distance_cl_hole_to_edge": "0.020",
-    "min_hole_cl_to_bend_line": "N/A"
-   },
-   "hardware_insertion_specs": {
-    "min_flat_part_size": "1.0x1.5",
-    "max_flat_part_size": "36.0x46.0",
-    "max_4_sided_box_flange_height": "N/A",
-    "min_distance_cl_hole_to_edge": 0.382,
-    "min_hole_cl_to_bend_line": "N/A",
-    "smallest_pem": "M2.5",
-    "largest_pem": "10-32",
-    "hole_size": 0.116,
-    "thickness_above_material": 0.09977777777777778,
-    "min_hole_cl_distance_between_same_hardware": 0.589
-   },
-   "dimple_forming_specs": {
-    "smallest_dimple": "0.500",
-    "largest_dimple": "3.000",
-    "dimple_height_0500": "0.157",
-    "dimple_height_0750": "0.155",
-    "dimple_height_1000": "0.195",
-    "dimple_height_1250": "0.201",
-    "dimple_height_1500": "0.228",
-    "dimple_height_1750": "0.232",
-    "dimple_height_2000": "0.250",
-    "dimple_height_2500": "0.305",
-    "dimple_height_3000": "0.370",
-    "min_flat_part_size": "1.2x5.2",
-    "max_flat_part_size": "26.0x56.0",
-    "min_hole_cl_to_bend_line": "N/A",
-    "dimple_overall_height": "0.201\""
-   },
-   "engraving_specs": {
-    "min_flat_part_size": "0.9x0.9",
-    "max_flat_part_size": "12.1x12.1"
+    "min_hole_size": "0.014",
+    "min_bridge_size": "0.022",
+    "min_hole_to_edge": "0.020",
+    "tab_slot_tolerance": "0.010"
    },
    "anodizing_specs": {
-    "min_required_hole_size": "0.025",
-    "min_flat_part_size": "1 x 5",
+    "min_flat_part_size": "3 x 1",
     "max_flat_part_size": "23 x 23"
    },
-   "powder_coating_specs": {
-    "min_required_hole_size": "0.025",
-    "min_flat_part_size": "1.0x3.0",
-    "max_flat_part_size": "23.0x23.0"
-   },
-   "tumbling_specs": {
-    "min_flat_part_size": "N/A",
-    "max_flat_part_size": "N/A"
-   },
    "deburring_specs": {
-    "min_flat_part_size": "0.949x5.0",
-    "max_flat_part_size": "24.0x46.0"
+    "min_flat_part_size": "3 x 0.995",
+    "max_flat_part_size": "120 x 36"
+   },
+   "dimple_forming_specs": {
+    "min_flat_part_size": "5.2 x 1.2",
+    "max_flat_part_size": "56 x 26",
+    "smallest_dimple": "0.500",
+    "largest_dimple": "3.000"
+   },
+   "engraving_specs": {
+    "min_flat_part_size": "0.9 x 0.9",
+    "max_flat_part_size": "12.1 x 12.1"
+   },
+   "hardware_insertion_specs": {
+    "min_flat_part_size": "1.5 x 1",
+    "max_flat_part_size": "46 x 36",
+    "max_4_sided_box_flange_height": "N/A"
+   },
+   "powder_coating_specs": {
+    "min_flat_part_size": "3 x 1",
+    "max_flat_part_size": "37 x 31"
+   },
+   "tapping_specs": {
+    "largest_tap": "M6 x 1.0",
+    "smallest_tap": "1-72",
+    "min_flat_part_size": "1.5 x 1",
+    "max_flat_part_size": "46 x 36",
+    "min_hole_to_edge": "0.020",
+    "min_distance_cl_hole_to_edge": "Tap hole size/2 +0.020\""
    }
   },
   {
    "sku": "ALU6061-125",
+   "name": "6061 T6 Aluminum",
    "general_specs": {
     "thickness": "0.125",
-    "gauge": 8.0,
+    "gauge": "8",
     "thickness_tolerance_positive": "0.006",
     "thickness_tolerance_negative": "0.005",
+    "top_bottom_finish": "Identical both sides",
     "sourced_from": "USA/Global",
-    "photo_url": "https://cdn.sendcutsend.com/attachments/bb35811e-bccf-4747-9476-2c6aefca9e04-5052_6061_7075_SQ.png",
-    "top_finish": "Identical",
-    "bottom_finish": "Identical",
-    "learn_more_url": "https://sendcutsend.com/materials/6061-aluminum/",
-    "out_of_stock": false,
-    "new_material": false,
-    "limited_material": false
+    "learn_more_url": "https://sendcutsend.com/materials/6061-aluminum/"
+   },
+   "material_properties": {
+    "material_composition": "Aluminum (Al): 95.9 \u2013 98.6 Magnesium (Mg): 0.8 \u2013 1.2 Silicon (Si): 0.4 \u2013 0.8 Iron (Fe): 0 \u2013 0.7 Copper (Cu): 0.15 \u2013 0.4 Chromium (Cr): 0.040 \u2013 0.35 Zinc (Zn): 0 \u2013 0.25 Manganese (Mn): 0 \u2013 0.15 Titanium (Ti): 0 \u2013 0.15 Residuals: 0 \u2013 0.15",
+    "density": "169.344 lb/ft^3",
+    "heat_treatment_process": "T6",
+    "astm": "B209-21",
+    "tensile_strength_ultimate": "45 ksi",
+    "tensile_strength_yield": "39 ksi",
+    "shear_strength": "30 ksi",
+    "shear_modulus": "3800 ksi",
+    "fatigue_strength": "14 ksi",
+    "brinell_hardness": "93",
+    "elongation_at_break": "10%",
+    "elastic_modulus": "10000 ksi",
+    "poissons_ratio": "0.33",
+    "thermal_conductivity": "170 BTU/h-ft \u00b0F",
+    "melting_point": "1080 \u00b0F",
+    "magnetic": "No",
+    "does_rust": "No"
    },
    "cutting_specs": {
     "cutting_process": "Fiber Laser",
+    "min_part_size": "0.373 x 0.248",
+    "max_instant_pricing_part_size": "68 x 44",
+    "max_custom_quote_part_size": "119 x 59",
+    "cut_tolerance": "0.005",
     "flatness_tolerance": "+/-0.030 per foot",
-    "min_part_size": "0.375x0.25",
-    "max_part_size": "44 x 30",
-    "min_hole_size": "0.050",
-    "min_bridge_size": 0.044,
-    "min_hole_to_edge": 0.038,
-    "tab_slot_tolerance": "0.010",
-    "min_part_length": 0.375,
-    "min_part_width": 0.25,
-    "cut_tolerance_positive": "+0.005",
-    "cut_tolerance_negative": "-0.005"
-   },
-   "countersinking_specs": {
-    "min_flat_part_size": "1.0x4.0",
-    "max_flat_part_size": "14.0x46.0",
-    "countersink_min_minor": "0.099",
-    "countersink_max_major": "0.472",
-    "min_hole_center_to_material_edge": "0.246",
-    "min_hole_cl_to_bend_line": "N/A"
-   },
-   "tapping_specs": {
-    "min_hole_to_edge": 0.038,
-    "largest_tap": "M10 X 1.5",
-    "smallest_tap": "M2 X 0.4",
-    "min_flat_part_size": "0.949 x 1.5",
-    "max_flat_part_size": "36 x 46",
-    "min_distance_cl_hole_to_edge": "0.246",
-    "min_hole_cl_to_bend_line": "N/A"
-   },
-   "hardware_insertion_specs": {
-    "min_flat_part_size": "1.0x1.5",
-    "max_flat_part_size": "36.0x46.0",
-    "max_4_sided_box_flange_height": "N/A",
-    "min_distance_cl_hole_to_edge": 0.44,
-    "min_hole_cl_to_bend_line": "N/A",
-    "smallest_pem": "M2.5",
-    "largest_pem": "10-32",
-    "hole_size": 0.116,
-    "thickness_above_material": 0.11414285714285716,
-    "min_hole_cl_distance_between_same_hardware": 0.69
-   },
-   "dimple_forming_specs": {
-    "smallest_dimple": "1.250",
-    "largest_dimple": "3.000",
-    "dimple_height_1250": "0.265",
-    "dimple_height_1500": "0.285",
-    "dimple_height_1750": "0.303",
-    "dimple_height_2000": "0.311",
-    "dimple_height_2500": "0.365",
-    "dimple_height_3000": "0.440",
-    "min_flat_part_size": "1.2x5.2",
-    "max_flat_part_size": "26.0x56.0",
-    "min_hole_cl_to_bend_line": "N/A",
-    "dimple_overall_height": "0.265\""
-   },
-   "engraving_specs": {
-    "min_flat_part_size": "0.9x0.9",
-    "max_flat_part_size": "12.1x12.1"
+    "min_hole_size": "0.032",
+    "min_bridge_size": "0.044",
+    "min_hole_to_edge": "0.038",
+    "tab_slot_tolerance": "0.010"
    },
    "anodizing_specs": {
-    "min_required_hole_size": "0.050",
-    "min_flat_part_size": "1 x 3",
+    "min_flat_part_size": "3 x 1",
     "max_flat_part_size": "23 x 23"
    },
-   "powder_coating_specs": {
-    "min_required_hole_size": "0.050",
-    "min_flat_part_size": "1.0x3.0",
-    "max_flat_part_size": "31.0x37.0"
-   },
-   "tumbling_specs": {
-    "min_flat_part_size": "0.5x4.0",
-    "max_flat_part_size": "1.5x7.0"
+   "countersinking_specs": {
+    "min_flat_part_size": "4 x 1",
+    "max_flat_part_size": "46 x 16",
+    "countersink_min_minor": "0.099",
+    "countersink_max_major": "0.472",
+    "min_hole_center_to_material_edge": "0.246"
    },
    "deburring_specs": {
-    "min_flat_part_size": "0.949x3.0",
-    "max_flat_part_size": "24.0x46.0"
+    "min_flat_part_size": "3 x 0.995",
+    "max_flat_part_size": "120 x 40"
+   },
+   "dimple_forming_specs": {
+    "min_flat_part_size": "5.2 x 2.45",
+    "max_flat_part_size": "56 x 26",
+    "smallest_dimple": "1.250",
+    "largest_dimple": "3.000"
+   },
+   "engraving_specs": {
+    "min_flat_part_size": "0.9 x 0.9",
+    "max_flat_part_size": "12.1 x 12.1"
+   },
+   "hardware_insertion_specs": {
+    "min_flat_part_size": "1.5 x 1",
+    "max_flat_part_size": "46 x 36",
+    "max_4_sided_box_flange_height": "N/A"
+   },
+   "powder_coating_specs": {
+    "min_flat_part_size": "3 x 1",
+    "max_flat_part_size": "37 x 31"
+   },
+   "tapping_specs": {
+    "largest_tap": "5/8-18",
+    "smallest_tap": "1-64",
+    "min_flat_part_size": "1.5 x 1",
+    "max_flat_part_size": "46 x 36",
+    "min_hole_to_edge": "0.038",
+    "min_distance_cl_hole_to_edge": "Tap hole size/2 +0.038\""
+   },
+   "tumbling_specs": {
+    "min_flat_part_size": "1.5 x 0.5",
+    "max_flat_part_size": "7 x 4"
    }
   },
   {
    "sku": "ALU6061-250",
+   "name": "6061 T6 Aluminum",
    "general_specs": {
     "thickness": "0.250",
     "gauge": "N/A",
     "thickness_tolerance_positive": "0.027",
     "thickness_tolerance_negative": "0.027",
+    "top_bottom_finish": "Identical both sides",
     "sourced_from": "Global",
-    "photo_url": "https://cdn.sendcutsend.com/attachments/bb35811e-bccf-4747-9476-2c6aefca9e04-5052_6061_7075_SQ.png",
-    "top_finish": "Identical",
-    "bottom_finish": "Identical",
-    "learn_more_url": "https://sendcutsend.com/materials/6061-aluminum/",
-    "out_of_stock": false,
-    "new_material": false,
-    "limited_material": false
+    "learn_more_url": "https://sendcutsend.com/materials/6061-aluminum/"
+   },
+   "material_properties": {
+    "material_composition": "Aluminum (Al): 95.9 \u2013 98.6 Magnesium (Mg): 0.8 \u2013 1.2 Silicon (Si): 0.4 \u2013 0.8 Iron (Fe): 0 \u2013 0.7 Copper (Cu): 0.15 \u2013 0.4 Chromium (Cr): 0.040 \u2013 0.35 Zinc (Zn): 0 \u2013 0.25 Manganese (Mn): 0 \u2013 0.15 Titanium (Ti): 0 \u2013 0.15 Residuals: 0 \u2013 0.15",
+    "density": "169.344 lb/ft^3",
+    "heat_treatment_process": "T6",
+    "astm": "B209-21",
+    "tensile_strength_ultimate": "45 ksi",
+    "tensile_strength_yield": "39 ksi",
+    "shear_strength": "30 ksi",
+    "shear_modulus": "3800 ksi",
+    "fatigue_strength": "14 ksi",
+    "brinell_hardness": "93",
+    "elongation_at_break": "10%",
+    "elastic_modulus": "10000 ksi",
+    "poissons_ratio": "0.33",
+    "thermal_conductivity": "170 BTU/h-ft \u00b0F",
+    "melting_point": "1080 \u00b0F",
+    "magnetic": "No",
+    "does_rust": "No"
    },
    "cutting_specs": {
     "cutting_process": "Fiber Laser",
+    "min_part_size": "0.748 x 0.498",
+    "max_instant_pricing_part_size": "68 x 44",
+    "max_custom_quote_part_size": "119 x 59",
+    "cut_tolerance": "0.005",
     "flatness_tolerance": "+/-0.030 per foot",
-    "min_part_size": "0.75x0.5",
-    "max_part_size": "44 x 30",
     "min_hole_size": "0.057",
-    "min_bridge_size": 0.095,
-    "min_hole_to_edge": 0.075,
-    "tab_slot_tolerance": "0.035",
-    "min_part_length": 0.75,
-    "min_part_width": 0.5,
-    "cut_tolerance_positive": "+0.005",
-    "cut_tolerance_negative": "-0.005"
-   },
-   "countersinking_specs": {
-    "min_flat_part_size": "1.0x4.0",
-    "max_flat_part_size": "14.0x46.0",
-    "countersink_min_minor": "0.099",
-    "countersink_max_major": "0.656",
-    "min_hole_center_to_material_edge": "0.338",
-    "min_hole_cl_to_bend_line": "N/A"
-   },
-   "tapping_specs": {
-    "min_hole_to_edge": 0.075,
-    "largest_tap": "1/2-20",
-    "smallest_tap": "4-40",
-    "min_flat_part_size": "0.949 x 1.5",
-    "max_flat_part_size": "36 x 46",
-    "min_distance_cl_hole_to_edge": "0.338",
-    "min_hole_cl_to_bend_line": "N/A"
-   },
-   "hardware_insertion_specs": {
-    "min_flat_part_size": "1.0x1.5",
-    "max_flat_part_size": "36.0x46.0",
-    "max_4_sided_box_flange_height": "N/A",
-    "min_distance_cl_hole_to_edge": 0.44,
-    "min_hole_cl_to_bend_line": "N/A",
-    "smallest_pem": "M2.5",
-    "largest_pem": "10-32",
-    "hole_size": 0.116,
-    "thickness_above_material": 0.11414285714285716,
-    "min_hole_cl_distance_between_same_hardware": 0.69
-   },
-   "engraving_specs": {
-    "min_flat_part_size": "0.9x0.9",
-    "max_flat_part_size": "12.1x12.1"
+    "min_bridge_size": "0.095",
+    "min_hole_to_edge": "0.075",
+    "tab_slot_tolerance": "0.035"
    },
    "anodizing_specs": {
-    "min_required_hole_size": "0.057",
-    "min_flat_part_size": "1 x 3",
+    "min_flat_part_size": "3 x 1",
     "max_flat_part_size": "23 x 23"
    },
-   "powder_coating_specs": {
-    "min_required_hole_size": "0.057",
-    "min_flat_part_size": "1.0x3.0",
-    "max_flat_part_size": "31.0x37.0"
-   },
-   "tumbling_specs": {
-    "min_flat_part_size": "0.5x4.0",
-    "max_flat_part_size": "1.5x7.0"
+   "countersinking_specs": {
+    "min_flat_part_size": "4 x 1",
+    "max_flat_part_size": "46 x 16",
+    "countersink_min_minor": "0.099",
+    "countersink_max_major": "0.656",
+    "min_hole_center_to_material_edge": "0.338"
    },
    "deburring_specs": {
-    "min_flat_part_size": "0.949x3.0",
-    "max_flat_part_size": "24.0x46.0"
+    "min_flat_part_size": "3 x 0.995",
+    "max_flat_part_size": "120 x 40"
+   },
+   "engraving_specs": {
+    "min_flat_part_size": "0.9 x 0.9",
+    "max_flat_part_size": "12.1 x 12.1"
+   },
+   "hardware_insertion_specs": {
+    "min_flat_part_size": "1.5 x 1",
+    "max_flat_part_size": "46 x 36",
+    "max_4_sided_box_flange_height": "N/A"
+   },
+   "powder_coating_specs": {
+    "min_flat_part_size": "3 x 1",
+    "max_flat_part_size": "37 x 31"
+   },
+   "tapping_specs": {
+    "largest_tap": "M16 x 2.0",
+    "smallest_tap": "M2.5 x 0.45",
+    "min_flat_part_size": "1.5 x 1",
+    "max_flat_part_size": "46 x 36",
+    "min_hole_to_edge": "0.075",
+    "min_distance_cl_hole_to_edge": "Tap hole size/2 +0.075\""
+   },
+   "tumbling_specs": {
+    "min_flat_part_size": "1.5 x 0.5",
+    "max_flat_part_size": "7 x 4"
+   }
+  },
+  {
+   "sku": "ALU6061A-CNC",
+   "name": "6061 T6 Aluminum",
+   "general_specs": {
+    "learn_more_url": "https://sendcutsend.com/materials/cnc/6061-aluminum/"
+   },
+   "cutting_specs": {
+    "cutting_process": "CNC Machining",
+    "min_part_volume": "0.075"
+   },
+   "tumbling_specs": {
+    "min_flat_part_size": "0.5 x 0.5",
+    "max_flat_part_size": "5 x 2",
+    "max_part_volume": "50"
    }
   }
  ]

@@ -11,4 +11,4 @@ extend-ignore = ["E501", "E203"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["live: reads SendCutSend's CDN, and is skipped unless SCS_LIVE=1"]
+markers = ["live: reads the files SendCutSend publishes, and is skipped unless SCS_LIVE=1"]

@@ -9,7 +9,7 @@ SendCutSend cuts parts out of sheet - by laser, waterjet or router - and bends
 them, from the file a customer uploads. It has no API to quote or order
 through: its instant quote is a web page (app.sendcutsend.com), which prices a
 STEP file with no login. What it does publish is what it makes, as two JSON
-files on its CDN - the catalogue (every material's SKU, thickness, stock,
+files for agents to read - the catalogue (every material's SKU, thickness,
 services and part sizes) and the specifications (each SKU's minimum hole,
 bend radius, tolerances...) - and those are what this provider checks a part
 against.
@@ -39,12 +39,15 @@ import tempfile
 import time
 import urllib.request
 
-CATALOG_URL = "https://cdn.sendcutsend.com/specs/sendcutsend-catalog.json"
-SPECS_URL = "https://cdn.sendcutsend.com/specs/sendcutsend-specs.json"
+# Where SendCutSend publishes them for agents: its 'robots.txt' keeps crawlers
+# off the rest of app.sendcutsend.com and allows these two. (The copies on its
+# CDN, which this read first, stopped being updated in April 2026.)
+CATALOG_URL = "https://app.sendcutsend.com/sendcutsend-catalog.json"
+SPECS_URL = "https://app.sendcutsend.com/sendcutsend-specs.json"
 QUOTE_URL = "https://app.sendcutsend.com"
 
 # How long a fetched catalogue is reused, in hours. SendCutSend regenerates the
-# files daily at most; stock is what changes.
+# files daily at most.
 CATALOG_MAX_AGE_HOURS = 24.0
 
 INCH = 25.4  # mm
@@ -141,6 +144,15 @@ ERROR = "error"
 WARNING = "warning"
 INFO = "info"
 
+# What a part that is not one thickness could be made as: two steps rather than
+# one, and so two parts, the first the second's intermediate state.
+TWO_STEPS = (
+    "one step could be split into two: cut out of %s (%s) first, then milled or engraved. Model it as two "
+    "parts: the first as it is after cutting - its outline through the whole sheet, its pockets and steps "
+    "filled in - which SendCutSend can cut, and this one made from it ('manufacturing: {method: subtractive, "
+    'source: <the first>}\'), marked "build" in Build vs Buy or made by a shop that mills or engraves'
+)
+
 
 #
 # What it can do
@@ -186,7 +198,7 @@ def fetch_json(url: str, max_age_hours: float = CATALOG_MAX_AGE_HOURS) -> dict:
     """The JSON at 'url': a path or 'file://' read as it is, else fetched, and reused for 'max_age_hours'.
 
     Raises when it cannot be had: a stale copy is not used past its age, since
-    what changes in it is whether a material is in stock.
+    what changes in it is what SendCutSend makes.
     """
     if url.startswith("file://"):
         url = url[len("file://") :]
@@ -553,6 +565,19 @@ def _round_holes(cylinders) -> list:
 #
 
 
+def sheets_of(names, catalog: dict) -> list:
+    """The catalogue's sheets of the grades 'names', which it writes in either case ('304 Series', '304 series').
+
+    Not its billet, which is named for its grade too: that is machined, not cut.
+    """
+    folded = {name.casefold() for name in names}
+    return [
+        entry
+        for entry in catalog.values()
+        if (entry.get("name") or "").casefold() in folded and entry.get("form", "sheet") == "sheet"
+    ]
+
+
 def grades_of(part: dict) -> list:
     """The grades the part's material and colour can be cut from, as (grade, colour)."""
     material = part.get("material")
@@ -608,7 +633,7 @@ def review(part: dict, measured: dict, catalog: dict, specs: dict) -> list:
     thickness = thickness_mm / INCH
 
     names = {grade for grade, _ in grades}
-    stocked = [entry for entry in catalog.values() if entry.get("name") in names]
+    stocked = sheets_of(names, catalog)
     if not stocked:
         say(ERROR, "SendCutSend's catalogue no longer lists %s" % " or ".join(sorted(names)))
         return findings
@@ -639,6 +664,7 @@ def review(part: dict, measured: dict, catalog: dict, specs: dict) -> list:
         )
     say(INFO, "cut from %s: %s, %s, by %s" % (sku, grade, mm(nominal), nearest.get("cutting_process") or "laser"))
 
+    # Said by the files up to April 2026; the configurator says it since.
     if nearest.get("out_of_stock"):
         say(ERROR, "%s (%s %s) is out of stock: it cannot be ordered until it is restocked" % (sku, grade, mm(nominal)))
     if nearest.get("limited_material"):
@@ -652,8 +678,19 @@ def review(part: dict, measured: dict, catalog: dict, specs: dict) -> list:
     # SendCutSend states are of: what is folded is a floor under it.
     length, width = (extent[0], extent[1]) if extent else (None, None)
 
-    smallest = size(nearest.get("min_part_size") or cutting.get("min_part_size"))
-    largest = size(nearest.get("max_part_size") or cutting.get("max_part_size"))
+    def limit(key):
+        return size(nearest.get(key) or cutting.get(key))
+
+    smallest = limit("min_part_size")
+    # The largest it prices on its site, and the largest it makes at all, on a
+    # quote of its Commercial Projects Team. Files up to April 2026 had one
+    # largest size, which was both.
+    priced = limit("max_instant_pricing_part_size") or limit("max_part_size")
+    largest = limit("max_custom_quote_part_size") or priced
+
+    def larger(than):
+        return length is not None and than and (length > than[0] + 1e-6 or width > than[1] + 1e-6)
+
     if length is not None and smallest and (length < smallest[0] - 1e-6 or width < smallest[1] - 1e-6):
         message = 'it is %.3f" x %.3f", smaller than the smallest part SendCutSend cuts from %s, %.3f" x %.3f"' % (
             length,
@@ -666,11 +703,18 @@ def review(part: dict, measured: dict, catalog: dict, specs: dict) -> list:
             say(WARNING, message + " - folded: unfolded it may not be")
         else:
             say(ERROR, message)
-    if length is not None and largest and (length > largest[0] + 1e-6 or width > largest[1] + 1e-6):
+    if larger(largest):
         say(
             ERROR,
             'it is %.3f" x %.3f"%s, larger than the largest part SendCutSend cuts from %s, %.3f" x %.3f"'
             % (length, width, " folded" if bends else "", sku, largest[0], largest[1]),
+        )
+    elif larger(priced):
+        say(
+            WARNING,
+            'it is %.3f" x %.3f"%s, larger than SendCutSend prices on its site from %s, %.3f" x %.3f": it is made '
+            "on a custom quote from its Commercial Projects Team"
+            % (length, width, " folded" if bends else "", sku, priced[0], priced[1]),
         )
 
     smallest_hole = inches(cutting.get("min_hole_size"))
@@ -692,9 +736,11 @@ def review(part: dict, measured: dict, catalog: dict, specs: dict) -> list:
     if levels:
         say(
             ERROR,
-            "it is not one thickness: it has faces %s mm down from its top. SendCutSend cuts parts out of sheet, "
-            "through it; it does not machine pockets or steps" % ", ".join("%.2f" % level for level in sorted(levels)),
+            "it is not one thickness: it has faces %s mm down from its top. SendCutSend cuts parts out of sheet "
+            "through it, and cuts no pockets or steps" % ", ".join("%.2f" % level for level in sorted(levels)),
         )
+        # What it can be made as instead: the step it takes here, and another.
+        say(WARNING, TWO_STEPS % (sku, mm(nominal)))
     if measured.get("angled"):
         say(
             ERROR,

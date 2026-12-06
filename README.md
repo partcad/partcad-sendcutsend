@@ -18,12 +18,14 @@ INFO:partcad:Qualification: //:bracket: manufacturability: //:sendcutsend says: 
 SendCutSend has no API to quote or order through: its instant quote is a web page,
 [app.sendcutsend.com](https://app.sendcutsend.com), which prices a STEP file without a login. So this provider
 answers `caps` and `test`. Its `quote` and `order` fail, saying to go there. It does publish what it makes, as two JSON
-files on its CDN, and those are what the test reads:
+files for agents to read (see its [llms.txt](https://app.sendcutsend.com/llms.txt)), and those are what the test reads:
 
-* the [catalogue](https://cdn.sendcutsend.com/specs/sendcutsend-catalog.json): every material's SKU, thickness,
-  stock, services and part sizes;
-* the [specifications](https://cdn.sendcutsend.com/specs/sendcutsend-specs.json): each SKU's minimum hole, bend
-  radius, thickness tolerance, and so on.
+* the [catalogue](https://app.sendcutsend.com/sendcutsend-catalog.json): every material's SKU, thickness, services
+  and part sizes;
+* the [specifications](https://app.sendcutsend.com/sendcutsend-specs.json): each SKU's minimum hole, bend radius,
+  thickness tolerance, and so on.
+
+Stock is not among them: SendCutSend's site says whether a sheet is in stock when it is ordered.
 
 They are fetched when a test first needs them and reused for a day (`catalogMaxAgeHours`). Fetching them is the one
 thing that can fail, and then the test fails: it cannot pass without SendCutSend's own numbers.
@@ -66,10 +68,11 @@ outside of a bend, a thickness apart. Then it is held to the SKU of its material
 | More than one solid, no material, a material or grade SendCutSend does not stock        | error    |
 | A thickness no SKU of its grade is sold to (beyond that SKU's thickness tolerance)       | error    |
 | A thickness within that tolerance but off the nominal: it comes out the sheet's         | warning  |
-| A SKU out of stock                                                                      | error    |
+| A SKU out of stock, where the catalogue says so (it did until April 2026)               | error    |
 | Larger than the largest part cut from the SKU, or smaller than the smallest             | error    |
+| Larger than SendCutSend prices on its site: made on a custom quote                      | warning  |
 | A hole smaller than the smallest hole cut from the SKU                                  | error    |
-| A pocket or a step (a face parallel to the sheet, between its two sides)                | error    |
+| A pocket or a step (a face parallel to the sheet, between its two sides)                | error, and a warning (below) |
 | A bevel or a chamfer                                                                    | error    |
 | A countersink (a cone): ordered as the countersinking service, where the SKU has it     | warning, else error |
 | A bend in a SKU SendCutSend does not bend, or bent further than it bends                | error    |
@@ -82,6 +85,48 @@ A part's size is the smallest rectangle around its outline across the sheet, so 
 as it is. For a bent part that is its folded size, which is smaller than its flat pattern. Being too large folded is
 an error, but being too small folded is only a warning, because unfolded it may not be.
 
+### A part that is not one thickness
+
+SendCutSend cuts through the sheet, so a part with pockets or steps fails. With that error comes a warning: one
+manufacturing step could be two. The part can be cut out of the sheet first, then milled or engraved, and that is
+two parts, the first an intermediate state of the second:
+
+```yaml
+parts:
+  plate-cut:            # what SendCutSend cuts: the outline, through the whole sheet
+    type: extrude
+    sketch: plate-outline
+    depth: 6.35
+    parameters:
+      material: {type: string, default: //pub/std/manufacturing/material/metal:al-6061-t6}
+      tolerance: {type: float, default: 0.13}
+    manufacturing:
+      method: subtractive
+      source: plate-blank   # a subtractive part names its stock, as the bracket does
+  plate-blank:
+    type: basic
+    cuboid: [110, 70, 6.35]
+    offset: [[0, 0, 3.175], [0, 0, 1], 0]
+    parameters:
+      material: {type: string, default: //pub/std/manufacturing/material/metal:al-6061-t6}
+  plate:                # the pockets, milled into it
+    type: build123d
+    path: plate.py
+    parameters:
+      material: {type: string, default: //pub/std/manufacturing/material/metal:al-6061-t6}
+      tolerance: {type: float, default: 0.13}
+    manufacturing:
+      method: subtractive
+      source: plate-cut
+```
+
+`plate-cut` is bought from SendCutSend. Mark `plate` "build" in Build vs Buy, and it is tested as milled here out of
+`plate-cut`, which is tested as bought from SendCutSend. Unmarked, `plate` is bought too, and fails unless a
+manufacturer that mills is loaded and would make it: SendCutSend is asked as well, and says no again.
+
+SendCutSend also machines 6061-T6 aluminium billet, pockets and all, but this provider only knows its sheet; the
+billet appears in the catalogue under the same name, and is never taken for a sheet.
+
 ## Development
 
 The tests build parts with build123d, write them to STEP and review them against a trimmed copy of the real files
@@ -90,7 +135,7 @@ The tests build parts with build123d, write them to STEP and review them against
 ```shell
 pip install build123d pytest
 pytest
-SCS_LIVE=1 pytest -m live    # against the files on SendCutSend's CDN
+SCS_LIVE=1 pytest -m live    # against the files SendCutSend publishes
 ```
 
 CI runs both, the second daily, so that a change to SendCutSend's catalogue is noticed.

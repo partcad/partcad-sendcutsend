@@ -244,7 +244,25 @@ def test_a_hole_smaller_than_it_cuts_is_not(catalog, specs):
     assert "smaller than the smallest hole" in found[0]
 
 
-def test_a_part_larger_than_its_bed_is_not(catalog, specs):
+def test_a_part_larger_than_it_makes_is_not(catalog, specs):
+    # ALU6061-125 is priced up to 68" x 44" and made up to 119" x 59".
+    found = errors(review(plate(length=3100.0, holes=()), catalog, specs))
+    assert any("larger than the largest part SendCutSend cuts from ALU6061-125" in error for error in found)
+
+
+def test_a_part_larger_than_it_prices_is_made_on_a_custom_quote(catalog, specs):
+    findings = review(plate(length=2000.0, holes=()), catalog, specs)
+    assert errors(findings) == []
+    assert any("custom quote from its Commercial Projects Team" in warning for warning in warnings(findings))
+
+
+def test_a_catalogue_from_before_the_custom_quote_has_one_largest_size(catalog, specs):
+    # The files up to April 2026: 'max_part_size', and nothing about quotes.
+    catalog, specs = copy.deepcopy(catalog), copy.deepcopy(specs)
+    for entry in (catalog["ALU6061-125"], specs["ALU6061-125"]["cutting_specs"]):
+        entry.pop("max_instant_pricing_part_size", None)
+        entry.pop("max_custom_quote_part_size", None)
+    catalog["ALU6061-125"]["max_part_size"] = "44 x 30"
     found = errors(review(plate(length=1200.0, holes=()), catalog, specs))
     assert any("larger than the largest part" in error for error in found)
 
@@ -256,8 +274,16 @@ def test_a_part_smaller_than_it_cuts_is_not(catalog, specs):
 
 def test_a_pocket_is_not_cut_from_sheet(catalog, specs):
     pocketed = plate(thickness=6.35, holes=()) - bd.Pos(0, 0, 2) * bd.Box(20, 20, 4)
-    found = errors(review(pocketed, catalog, specs))
-    assert any("it is not one thickness" in error for error in found)
+    findings = review(pocketed, catalog, specs)
+    assert any("it is not one thickness" in error for error in errors(findings))
+    # And what it could be instead: two parts, the first cut, the second made from it.
+    (split,) = [warning for warning in warnings(findings) if "split into two" in warning]
+    assert split.startswith('one step could be split into two: cut out of ALU6061-250 (0.250" (6.35 mm)) first')
+    assert "source: <the first>" in split
+
+
+def test_a_part_of_one_thickness_is_not_told_to_split(catalog, specs):
+    assert not any("split into two" in warning for warning in warnings(review(plate(), catalog, specs)))
 
 
 def test_a_bevel_is_not_cut_square(catalog, specs):
@@ -282,7 +308,27 @@ def test_a_material_it_does_not_stock_is_not_cut(catalog, specs):
     assert found == ["SendCutSend does not stock //pub/std/manufacturing/material/metal:steel-1018"]
 
 
+def test_a_grade_is_found_whichever_case_the_catalogue_writes_it_in(catalog, specs):
+    catalog = copy.deepcopy(catalog)
+    for entry in catalog.values():
+        entry["name"] = entry["name"].lower()
+    findings = review(plate(), catalog, specs)
+    assert errors(findings) == []
+    assert any(note.startswith("cut from ALU6061-125") for note in notes(findings))
+
+
+def test_the_billet_it_machines_is_not_taken_for_a_sheet(catalog, specs):
+    # ALU6061A-CNC is '6061 T6 Aluminum' too, and has no thickness: taken for
+    # a sheet, it was one nothing thick, and a foil was cut from it.
+    findings = review(plate(thickness=0.03, holes=()), catalog, specs)
+    assert not any("ALU6061A-CNC" in finding["message"] for finding in findings)
+    found = errors(findings)
+    assert len(found) == 1
+    assert 'only in 0.063", 0.125", 0.250"' in found[0]
+
+
 def test_a_sheet_out_of_stock_cannot_be_ordered(catalog, specs):
+    # As the files up to April 2026 said it.
     catalog = copy.deepcopy(catalog)
     catalog["ALU6061-125"]["out_of_stock"] = True
     found = errors(review(plate(), catalog, specs))
@@ -373,7 +419,7 @@ def test_there_is_no_api_to_quote_or_order_through(api):
 # Against the real files, as fetched: 'SCS_LIVE=1 pytest -m live'
 #
 
-live = pytest.mark.skipif(os.environ.get("SCS_LIVE") != "1", reason="reads SendCutSend's CDN: set SCS_LIVE=1")
+live = pytest.mark.skipif(os.environ.get("SCS_LIVE") != "1", reason="reads SendCutSend's site: set SCS_LIVE=1")
 
 
 @pytest.mark.live
@@ -381,9 +427,9 @@ live = pytest.mark.skipif(os.environ.get("SCS_LIVE") != "1", reason="reads SendC
 def test_the_real_catalogue_still_reads_as_the_one_these_tests_are_trimmed_from():
     catalog = scs.by_sku(scs.fetch_json(scs.CATALOG_URL, 0.0))
     specs = scs.by_sku(scs.fetch_json(scs.SPECS_URL, 0.0))
-    # Every grade in the table is one SendCutSend still lists.
-    listed = {entry.get("name") for entry in catalog.values()}
-    missing = sorted({grade for grades in scs.GRADES.values() for grade, _ in grades} - listed)
+    # Every grade in the table is one SendCutSend still lists as a sheet.
+    grades = {grade for grades in scs.GRADES.values() for grade, _ in grades}
+    missing = sorted(grade for grade in grades if not scs.sheets_of({grade}, catalog))
     assert missing == [], "no longer in SendCutSend's catalogue: %s" % ", ".join(missing)
     # And a plate of what the tests use most is made, from the real numbers.
     findings = review(plate(), catalog, specs)

@@ -31,19 +31,19 @@ providers:
     desc: >-
       SendCutSend: sheet cut by laser, waterjet or router, and bent. Answers
       'caps' out of its table of materials, and 'test' by measuring each part's
-      STEP model against SendCutSend's catalogue and specifications, fetched
-      from its CDN. Has no API to quote or order through: its instant quote is
+      STEP model against the catalogue and specifications SendCutSend
+      publishes. Has no API to quote or order through: its instant quote is
       app.sendcutsend.com.
     url: https://sendcutsend.com
     parameters:
       catalogUrl:
         type: string
         desc: Where SendCutSend's catalogue is fetched from (a path or a file:// URL is read as it is)
-        default: https://cdn.sendcutsend.com/specs/sendcutsend-catalog.json
+        default: https://app.sendcutsend.com/sendcutsend-catalog.json
       specsUrl:
         type: string
         desc: Where SendCutSend's specifications are fetched from (a path or a file:// URL is read as it is)
-        default: https://cdn.sendcutsend.com/specs/sendcutsend-specs.json
+        default: https://app.sendcutsend.com/sendcutsend-specs.json
       catalogMaxAgeHours:
         type: float
         desc: For how long a fetched catalogue is used before it is fetched again

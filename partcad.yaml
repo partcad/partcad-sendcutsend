@@ -1,0 +1,97 @@
+desc: >-
+  SendCutSend (sendcutsend.com) as a PartCAD manufacturer: parts cut out of
+  sheet - by laser, waterjet or router - and bent, made to order from their
+  STEP models. 'pc qual test -f manufacturability' asks it whether it would
+  make a part, checked against SendCutSend's own published catalogue and
+  specifications.
+
+docs:
+  usage: |
+    Check that SendCutSend would make the bracket below - its material and
+    thickness are a sheet SendCutSend stocks, it is one solid of one thickness,
+    and its size and holes are within what SendCutSend cuts from that sheet:
+    ```shell
+    pc qual test -f manufacturability bracket
+    ```
+
+    See it as SendCutSend is sent it:
+    ```shell
+    pc export -t step bracket
+    ```
+
+# Asked first for every part here. Any package that loads this one may route
+# its own parts here too: a manufacturer is asked about every part it could
+# make, after the suppliers that part's own package names.
+suppliers:
+  sendcutsend:
+
+providers:
+  sendcutsend:
+    type: manufacturer
+    desc: >-
+      SendCutSend: sheet cut by laser, waterjet or router, and bent. Answers
+      'caps' out of its table of materials, and 'test' by measuring each part's
+      STEP model against SendCutSend's catalogue and specifications, fetched
+      from its CDN. Has no API to quote or order through: its instant quote is
+      app.sendcutsend.com.
+    url: https://sendcutsend.com
+    parameters:
+      catalogUrl:
+        type: string
+        desc: Where SendCutSend's catalogue is fetched from (a path or a file:// URL is read as it is)
+        default: https://cdn.sendcutsend.com/specs/sendcutsend-catalog.json
+      specsUrl:
+        type: string
+        desc: Where SendCutSend's specifications are fetched from (a path or a file:// URL is read as it is)
+        default: https://cdn.sendcutsend.com/specs/sendcutsend-specs.json
+      catalogMaxAgeHours:
+        type: float
+        desc: For how long a fetched catalogue is used before it is fetched again
+        default: 24.0
+
+sketches:
+  bracket-outline:
+    type: basic
+    desc: A 100 x 60 mm plate with a 6 mm hole near each corner
+    rectangle:
+      side-x: 100
+      side-y: 60
+    inner:
+      circles:
+        - {x: -42, y: -22, radius: 3}
+        - {x: 42, y: -22, radius: 3}
+        - {x: -42, y: 22, radius: 3}
+        - {x: 42, y: 22, radius: 3}
+
+parts:
+  bracket:
+    type: extrude
+    desc: >-
+      A mounting plate, cut out of 1/8" (3.175 mm) 6061-T6 aluminium sheet:
+      bought from SendCutSend, made to order, unless marked "build" in Build vs
+      Buy.
+    sketch: bracket-outline
+    depth: 3.175
+    parameters:
+      material:
+        type: string
+        default: //pub/std/manufacturing/material/metal:al-6061-t6
+      # SendCutSend's laser cuts to +/-0.005" (0.127 mm).
+      tolerance:
+        type: float
+        default: 0.13
+    manufacturing:
+      method: subtractive
+      source: blank
+  blank:
+    type: basic
+    desc: >-
+      The piece of sheet the bracket would be cut from were it cut anywhere but
+      at SendCutSend, which cuts it from its own.
+    cuboid: [110, 70, 3.175]
+    # A cuboid is centred on the origin, and the bracket is extruded up from it.
+    offset: [[0, 0, 1.5875], [0, 0, 1], 0]
+    parameters:
+      material:
+        type: string
+        default: //pub/std/manufacturing/material/metal:al-6061-t6

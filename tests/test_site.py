@@ -356,6 +356,9 @@ def test_a_quote_id_that_is_not_one_is_refused():
 
 def ordering(site, cart_id, **asked):
     request = {"api": "order", "parameters": parameters(site), "cartId": cart_id}
+    if "maxTotal" in asked:
+        # The currency the total was agreed in, as 'pc supply order' sends it.
+        request["currency"] = "USD"
     request.update(asked)
     return scs.order(request)
 
@@ -394,6 +397,13 @@ def test_an_order_is_placed_and_paid_with_the_default_card(site, cart_id):
 def test_nothing_is_ordered_without_an_agreed_total(site, cart_id):
     with pytest.raises(scs.Refused, match="without a total somebody agreed to pay"):
         ordering(site, cart_id)
+    assert site.asked("POST", "/cart") == [] and site.orders == []
+
+
+@pytest.mark.parametrize("currency", ["EUR", None])
+def test_nothing_is_ordered_for_a_total_agreed_in_another_currency(site, cart_id, currency):
+    with pytest.raises(scs.Refused, match="SendCutSend charges in USD, and the total was agreed in"):
+        ordering(site, cart_id, maxTotal=1000, currency=currency)
     assert site.asked("POST", "/cart") == [] and site.orders == []
 
 

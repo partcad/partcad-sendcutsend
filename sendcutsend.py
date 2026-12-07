@@ -880,6 +880,10 @@ POLL_SECONDS = 2.0
 PROCESSING_TIMEOUT = 150.0
 # How old a quote may be when it is ordered.
 QUOTE_MAX_AGE_DAYS = 7
+
+# What SendCutSend charges in, and so what every total here is in.
+CURRENCY = "USD"
+
 # How far apart SendCutSend's reading of a part's thickness and the sheet it
 # is cut from may be, in inches, before they are not the same sheet.
 SITE_THICKNESS_IN = 0.010
@@ -1789,7 +1793,7 @@ def quote(request: dict) -> dict:
     record = {"u": web.user_id(), "h": web.host, "t": int(time.time()), "l": lines, "p": cents(total)}
     return {
         "price": round(total, 2),
-        "currency": "USD",
+        "currency": CURRENCY,
         "cartId": encode_quote(record),
         "message": "the parts alone: shipping and tax are added when it is ordered",
     }
@@ -1803,7 +1807,9 @@ def order(request: dict) -> dict:
     shipping and tax included, emptied again, and that total answered - which
     is what PartCAD shows the user and asks them to agree to. Without it, the
     order is placed only for at most 'request["maxTotal"]', the total they
-    agreed to; anything else leaves the cart as it was and orders nothing.
+    agreed to, and only when they agreed to it in US dollars
+    ('request["currency"]'), which is what SendCutSend charges in; anything
+    else leaves the cart as it was and orders nothing.
     """
     dry_run = flag(request.get("dryRun"), False)
     cap = request.get("maxTotal")
@@ -1811,6 +1817,12 @@ def order(request: dict) -> dict:
         raise Refused(
             "nothing is ordered without a total somebody agreed to pay ('maxTotal'): 'pc supply order' shows it "
             "and asks"
+        )
+    agreed = str(request.get("currency") or "").strip().upper()
+    if not dry_run and agreed != CURRENCY:
+        raise Refused(
+            "SendCutSend charges in %s, and the total was agreed in %s ('currency'): nothing was ordered"
+            % (CURRENCY, agreed or "no currency")
         )
     record = decode_quote(request.get("cartId"))
     parameters = request.get("parameters") or {}
@@ -1883,7 +1895,7 @@ def order(request: dict) -> dict:
         where = ", ".join(str(address.get(key)) for key in ("city", "province", "zip") if address.get(key))
         summary = "%s: %s, to %s, paid with the %s" % (dollars(total), ", ".join(parts), where, card_name)
         if dry_run:
-            return {"dryRun": True, "total": round(total, 2), "currency": "USD", "message": summary}
+            return {"dryRun": True, "total": round(total, 2), "currency": CURRENCY, "message": summary}
         if cents(total) > cents(float(cap)):
             raise Refused(
                 "it comes to %s now, more than the %s agreed to: nothing was ordered" % (dollars(total), dollars(cap))
@@ -1910,7 +1922,7 @@ def order(request: dict) -> dict:
         return {
             "orderId": str(reference),
             "total": round(total, 2),
-            "currency": "USD",
+            "currency": CURRENCY,
             "state": state,
             "url": web.url(ORDER_PAGE % reference),
             "message": "SendCutSend order %s: %s%s"
